@@ -1,0 +1,13 @@
+{
+  "port": 8080,
+  "publicUrl": "https://rezepte.example.com",
+  "dataDir": "./data",
+  "language": "de",
+  "sessionSecret": "replace-with-64-hex-chars-from-openssl-rand-hex-32",
+  "oidc": {
+    "issuer": "https://auth.example.com",
+    "clientId": "recipes",
+    "clientSecret": "replace-me"
+  },
+  "editorGroups": ["admin", "vip"]
+}

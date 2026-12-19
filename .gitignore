@@ -1,0 +1,22 @@
+.gradle/
+build/
+.idea/
+*.iml
+.kotlin/
+
+config.json
+data/
+
+### IntelliJ IDEA and Claude Code ###
+.claude/settings.local.json
+.claude/launch.json
+.superpowers/
+
+### OS, logs and dumps ###
+.DS_Store
+*.log
+hs_err_pid*.log
+
+### Local folders ###
+mealie-export/
+mockups/
