@@ -261,8 +261,8 @@ button.heart { color: var(--red); }
 .search input::placeholder { color: #bfc9b4; opacity: 1; }
 .js .search .btn { display: none; }
 
-/* Five cards fanned out around a point far below them */
-.hand { --width: min(52vw, 300px); --spread: 11deg; position: relative; height: calc(var(--width) * 1.62 + 130px); margin-top: 18px; }
+/* Five cards fanned out around a point far below them. Width and spread together keep the outer cards on the screen */
+.hand { --width: min(39vw, 300px); --spread: 8deg; position: relative; height: calc(var(--width) * 1.62 + 130px); margin-top: 18px; }
 .hand .card {
   position: absolute;
   left: calc(50% - var(--width) / 2);
@@ -510,7 +510,7 @@ html:not(.js) .options { position: static; width: auto; margin-top: 8px; }
 @media (min-width: 820px) {
   h1 { font-size: min(11vw, 150px); }
   .paper { padding: 40px; }
-  .hand { --width: 310px; --spread: 13deg; }
+  .hand { --width: min(29vw, 310px); --spread: 13deg; }
   .all .chips { flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; overflow: visible; }
   .list .grid { grid-template-columns: repeat(4, 1fr); gap: 30px 26px; }
 
