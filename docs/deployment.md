@@ -1,27 +1,27 @@
 # Deployment
 
-Noggerl runs behind a reverse proxy. It only listens on `127.0.0.1` and needs Java 25 and about 130 MB of memory.
+Noggerl runs behind a reverse proxy. It only listens on `127.0.0.1` and needs Java 25 or newer. It takes about 150 MB of
+memory and up to about 400 MB once photos are uploaded, so plan 512 MB.
 
 ## Install with systemd
 
-Take `noggerl.jar` from the [releases](https://github.com/nexus421/Noggerl/releases), the other two files from this
-repository.
+Every release carries `noggerl.jar` and its SHA-256 sum. The unit and the example config come from `main`:
+
+```bash
+cd "$(mktemp -d)"
+curl -fL --remote-name-all https://github.com/nexus421/noggerl/releases/latest/download/noggerl.jar{,.sha256} \
+  https://raw.githubusercontent.com/nexus421/noggerl/main/{deploy/noggerl.service,config.example.json}
+sha256sum -c noggerl.jar.sha256
+```
+
+Then install, fill in the config (see [Configuration](configuration.md)) with `"dataDir": "/var/lib/noggerl"` and start:
 
 ```bash
 sudo install -Dm 0644 noggerl.jar /opt/noggerl/noggerl.jar
-```
-
-```bash
 sudo install -Dm 0600 config.example.json /etc/noggerl/config.json
-```
-
-```bash
-sudo install -Dm 0644 deploy/noggerl.service /etc/systemd/system/noggerl.service
-```
-
-Fill in `/etc/noggerl/config.json` (see [Configuration](configuration.md)) with `"dataDir": "/var/lib/noggerl"`, then:
-
-```bash
+sudoedit /etc/noggerl/config.json
+sudo install -Dm 0644 noggerl.service /etc/systemd/system/noggerl.service
+sudo systemctl daemon-reload
 sudo systemctl enable --now noggerl
 ```
 

@@ -34,6 +34,25 @@ it: `"language": "en"`.
 - No database: one directory per recipe with a readable `recipe.json`, a backup is a copy
 - Works without JavaScript, one script of 100 lines adds comfort
 
+## Scope
+
+Noggerl follows KISS and should stay small, in the code and in daily use: as little configuration as possible, as much
+as needed. So new features are not ruled out, but most requests will be declined, good ideas included.
+
+Noggerl will not get:
+
+- Meal planner, shopping list, pantry or cookbooks
+- Comments or ratings
+- Import from URLs or other apps
+- AI features
+- Nutrition values or unit conversion
+- Ingredient groups or images per step
+- Own user accounts, sign-in is the job of your identity provider
+- A database
+
+If you need these, a larger tool like Mealie is a better fit. Bug reports are always welcome. Report security issues
+privately, see [SECURITY.md](SECURITY.md). Please open an issue before you send a pull request for a new feature.
+
 ## Quick start
 
 You need Java 25 or newer. Download `noggerl.jar` from the [releases](https://github.com/nexus421/Noggerl/releases).
@@ -70,13 +89,15 @@ Open `http://localhost:18100` and choose a user.
 
 - [Configuration](docs/configuration.md): every field, and how to connect an identity provider
 - [Deployment](docs/deployment.md): systemd, reverse proxy, backup
+- [Security](docs/security.md): who may do what, sessions, photos and what you should do
 - [Development](docs/development.md): build, tests, project layout, routes
 - [Concept](docs/concept.md): how Noggerl works in detail
 
-## Not in scope
+## Why Noggerl
 
-Noggerl will not get: meal planner, shopping list, pantry, cookbooks, comments, ratings, import from URLs or
-other apps, AI, nutrition values, unit conversion, ingredient groups, images per step, own user accounts and a database.
+It replaced Mealie, which does far more than I need: I only want to store recipes and cook from them.
+
+Noggerl is named after my favourite dish.
 
 ## Credits
 
