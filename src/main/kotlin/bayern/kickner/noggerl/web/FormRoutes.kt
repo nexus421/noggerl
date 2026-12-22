@@ -73,7 +73,8 @@ private suspend fun ApplicationCall.handleForm(services: Services, editing: Stor
     respond(HttpStatusCode.SeeOther)
 }
 
-private suspend fun ApplicationCall.respondForm(services: Services, editing: StoredRecipe?, draft: RecipeDraft, errors: List<String> = emptyList()) {
+/** Answers with the recipe form, filled with [draft]. [editing] is `null` for a new recipe. */
+internal suspend fun ApplicationCall.respondForm(services: Services, editing: StoredRecipe?, draft: RecipeDraft, errors: List<String> = emptyList()) {
     val status = if (errors.isEmpty()) HttpStatusCode.OK else HttpStatusCode.UnprocessableEntity
     val title = if (editing == null) services.texts.newRecipe else services.texts.edit
     respondPage(services, "form", title, status) { recipeForm(FormState(title, editing, draft, errors, services.recipes.all()), services.texts) }

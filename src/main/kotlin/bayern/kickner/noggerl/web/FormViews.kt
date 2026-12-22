@@ -58,11 +58,7 @@ fun MAIN.recipeForm(state: FormState, texts: Texts) {
             +texts.save
         }
         h1 { +state.title }
-        ul("errors") {
-            attributes["role"] = "alert"
-            if (state.errors.isEmpty()) attributes["hidden"] = "hidden"
-            state.errors.forEach { li { +it } }
-        }
+        errorList(state.errors)
         section("paper basics") {
             photoField(state.editing, texts)
             div("fields") {

@@ -110,15 +110,22 @@ class RecipeRoutesTest {
         assertContains(get("/r/$id").bodyAsText(), "/r/$id/edit")
     }
 
+    /** The provider sent neither `name` nor `preferred_username`, only the id is left. */
+    @Test
+    fun `nobody is greeted with an id`() = testNoggerl {
+        assertContains(get("/", editor.copy(name = editor.sub)).bodyAsText(), "Servus, Koch!")
+        assertContains(get("/", reader.copy(name = "<b>Sepp</b>")).bodyAsText(), "Servus, Lehrling &lt;b&gt;Sepp&lt;/b&gt;!")
+    }
+
     @Test
     fun `the greeting tells what somebody may do`() {
         testNoggerl {
-            assertContains(get("/", editor).bodyAsText(), "Servus, Koch!")
-            assertContains(get("/", reader).bodyAsText(), "Servus, Lehrling!")
+            assertContains(get("/", editor).bodyAsText(), "Servus, Koch Vroni!")
+            assertContains(get("/", reader).bodyAsText(), "Servus, Lehrling Sepp!")
         }
         testNoggerl(Language.EN) {
-            assertContains(get("/", editor).bodyAsText(), "Hello, chef!")
-            assertContains(get("/", reader).bodyAsText(), "Hello, apprentice!")
+            assertContains(get("/", editor).bodyAsText(), "Hello, chef Vroni!")
+            assertContains(get("/", reader).bodyAsText(), "Hello, apprentice Sepp!")
         }
     }
 

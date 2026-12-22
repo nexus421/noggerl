@@ -161,7 +161,7 @@ class MockOidcProvider(
 
 /** Users of the development server: one who may edit, one who may only read and one who may not even sign in. */
 val devUsers: List<MockUser> = listOf(
-    MockUser("dev-editor", "Test-Koch", listOf("family", "admin")),
-    MockUser("dev-reader", "Test-Gast", listOf("family")),
-    MockUser("dev-stranger", "Test-Fremder", emptyList(), allowed = false),
+    MockUser("dev-editor", "Vroni", listOf("family", "admin")),
+    MockUser("dev-reader", "Sepp", listOf("family")),
+    MockUser("dev-stranger", "Zenzi", emptyList(), allowed = false),
 )

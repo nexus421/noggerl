@@ -22,7 +22,7 @@ class StaticFilesTest {
     @Test
     fun `the script stays small`() {
         val lines = script.trimEnd().lines()
-        assertTrue(lines.size in 20..100, "${lines.size} lines")
+        assertTrue(lines.size in 20..120, "${lines.size} lines")
         assertTrue(lines.all { it.length <= 140 }, "a line is too long")
     }
 
@@ -76,7 +76,7 @@ class StaticFilesTest {
         val id = store(noggerlRecipe, photo = true)
         store(noggerlRecipe.copy(title = "Ohne Foto"))
         services.recipes.trash(store(noggerlRecipe.copy(title = "Weg")))
-        listOf("/", "/r/$id", "/r/$id/edit", "/new", "/trash", "/signed-out").forEach { path ->
+        listOf("/", "/r/$id", "/r/$id/edit", "/new", "/import", "/trash", "/signed-out").forEach { path ->
             val page = get(path).bodyAsText()
             assertFalse(" style=" in page, path)
             assertFalse("<style" in page, path)

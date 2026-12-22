@@ -98,3 +98,23 @@ editor?.addEventListener('input', ({ target }) => {
 editor?.addEventListener('keydown', event => {
   if (event.key === 'Enter' && event.target.matches('.row input')) { event.preventDefault(); one('[value=add-ingredient]').click() }
 })
+
+// Import: the prompt ends with the typed link or text. Without access to the clipboard it is shown and selected
+const material = one('#material')
+const promptText = one('#prompt')
+const copyLabel = one('#copy span')
+const copyHint = copyLabel?.textContent
+const fillPrompt = () => {
+  promptText.value = promptText.defaultValue + material.value.trim()
+  one('#cut').hidden = material.value.length < material.maxLength
+  copyLabel.textContent = copyHint
+}
+material?.addEventListener('input', fillPrompt)
+if (material) addEventListener('pageshow', fillPrompt)
+one('#copy')?.addEventListener('click', async ({ currentTarget }) => {
+  fillPrompt()
+  const copied = await navigator.clipboard?.writeText(promptText.value).then(() => true, () => false)
+  if (copied) return copyLabel.textContent = currentTarget.dataset.done
+  promptText.closest('details').open = true
+  promptText.select()
+})

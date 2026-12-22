@@ -32,7 +32,9 @@ it: `"language": "en"`.
   and may edit, everybody else is an apprentice and may read
 - Installable on the phone as an app, with a switch that keeps the screen on while you cook
 - No database: one directory per recipe with a readable `recipe.json`, a backup is a copy
-- Works without JavaScript, one script of 100 lines adds comfort
+- Import through the AI chat of your choice: Noggerl writes the prompt, the chat turns a link, text, photo or the export
+  of another app into JSON, Noggerl checks it
+- Works without JavaScript, one script of 120 lines adds comfort
 
 ## Scope
 
@@ -43,8 +45,8 @@ Noggerl will not get:
 
 - Meal planner, shopping list, pantry or cookbooks
 - Comments or ratings
-- Import from URLs or other apps
-- AI features
+- Fetching recipes from URLs or reading the formats of other apps, the import takes only its own format
+- A connection to an AI, the import only prepares a prompt to copy
 - Nutrition values or unit conversion
 - Ingredient groups or images per step
 - Own user accounts, sign-in is the job of your identity provider

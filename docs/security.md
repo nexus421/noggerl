@@ -32,6 +32,12 @@ That is simple and survives a restart, but it has consequences:
   original, so the place where a photo was taken is gone as well.
 - File names from the browser are not used. A photo is only served for a recipe that exists, under two fixed names.
 
+## Import
+
+- Noggerl opens no link and talks to no AI. It shows a prompt to copy and reads what is pasted back.
+- The prompt contains the existing tags. The AI chat it is pasted into gets to see them, along with the recipe.
+- A pasted answer is treated like the form: the same checks, only for editors, always shown before anything is stored.
+
 ## What you should do
 
 - Limit the app in the provider to the people who may read. Noggerl lets everybody in whom the provider lets in.

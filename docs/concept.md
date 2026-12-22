@@ -3,7 +3,8 @@
 Name: **Noggerl** (technical name `noggerl`, package `bayern.kickner.noggerl`), tagline "Einfach gschmackig."
 
 A small self-hosted recipe collection for a household. What larger recipe managers offer beyond storing recipes (meal
-planner, timeline, cookbooks, shopping lists, AI, URL import) is left out: few features, few settings, few moving parts.
+planner, timeline, cookbooks, shopping lists, built-in AI, URL import) is left out: few features, few settings, few
+moving parts.
 
 ## How it works
 
@@ -12,7 +13,7 @@ planner, timeline, cookbooks, shopping lists, AI, URL import) is left out: few f
 Pages are rendered on the server with `kotlinx.html` and optimised for phones. One Gradle module, no JSON API, no client
 state, no frontend build.
 
-- One CSS file and one script with at most 100 lines. Everything important works
+- One CSS file and one script with at most 120 lines. Everything important works
   without the script, for example adding and moving rows in the form is done by the server.
 - No form control looks like a browser default, image upload included.
 - Everything is served by the app itself, fonts included. No request goes to another host.
@@ -40,7 +41,7 @@ Recipes are cards of a Bavarian Schafkopf deck on the green felt of a tavern tab
 - The default is `de`, and `de` means German with a Bavarian accent ("Was koch ma heid?"). English has to be
   chosen explicitly.
 - It covers the UI texts, the `lang` attribute, number formatting (`1,5` or `1.5`) and the offered units (`EL`, `TL` or
-  `tbsp`, `tsp`). Recipes are never translated, everybody writes them in their own language.
+  `tbsp`, `tsp`). Noggerl never translates a recipe, everybody writes them in their own language.
 - All UI texts live in one place, one Kotlin object per language behind a common interface, so a missing text does not
   compile.
 
@@ -58,12 +59,14 @@ In scope:
 - Trash with exactly two actions per recipe: restore or delete for good.
 - Sign-in only through OIDC. Members of configured groups may edit, everybody else who signs in may only read.
 - Favourites per user, for everybody who signs in, also without edit rights.
+- Import of recipes an LLM has converted to the format of Noggerl, see [Import](#import).
 - Installable on a phone as an app (web app manifest and icons). No service worker and no offline mode.
 
 Not in scope:
 
 - Meal planner, shopping list, pantry, cookbooks, timeline, comments, ratings.
-- Import from URLs or other apps, AI features, nutrition values.
+- Fetching URLs, reading the formats of other apps, a connection to an LLM.
+- Nutrition values.
 - Ingredient groups and images per step.
 - Unit conversion (grams to cups and similar). Scaling multiplies amounts, units stay as typed.
 - Own user accounts, passwords, registration.
@@ -183,7 +186,8 @@ OIDC only. Works with any provider that has a UserInfo endpoint and sends a grou
 - After the token request the app calls the UserInfo endpoint with the access token and reads `sub`, `name` (or
   `preferred_username`) and the groups claim. No JWT library and no ID token validation needed, because the token
   comes straight from the provider over TLS and UserInfo is called directly.
-- `canEdit = groups intersects editorGroups` from the config. The footer greets editors as cook and readers as apprentice. Everybody else who signs in may only read.
+- `canEdit = groups intersects editorGroups` from the config. Everybody else who signs in may only read. The footer greets
+  editors as cook and readers as apprentice, with their name if the provider sends one.
 - Who may sign in at all is decided in the provider, not here: limit the app there to a group such as `family`.
 - Session: a cookie signed with the key from the config, `__Host-` prefix, `HttpOnly`, `Secure`, `SameSite=Lax`, valid for
   30 days. It contains the time of the sign-in and the server checks the age, `Max-Age` alone is only a request to the
@@ -227,6 +231,8 @@ Everything else is a constant in the code: session 30 days, claim `groups`, long
 | `GET /r/{id}` | all | Recipe view, `?servings=n` scales, "keep screen on" toggle (Wake Lock API, in the script) |
 | `GET /new`, `POST /new` | editors | Empty form |
 | `GET /r/{id}/edit`, `POST /r/{id}` | editors | Same form, filled |
+| `GET /import`, `POST /import` | editors | Guide, prompt and field for the answer, then the form or a list, see [Import](#import) |
+| `POST /import/save` | editors | Store the chosen recipes of the list |
 | `POST /r/{id}/favorite` | all | Add or remove the recipe from the own favourites |
 | `POST /r/{id}/delete` | editors | Move to the trash |
 | `GET /trash` | editors | Titles of the deleted recipes |
@@ -241,6 +247,34 @@ the server answers with the changed form. In that case a chosen photo has to be 
 
 Mobile first: the recipe view is mostly used on a phone next to the stove. Large font, ingredients before steps,
 no hover-only controls.
+
+## Import
+
+Formats of other apps and websites change and break. Noggerl therefore reads only its own format, and an LLM in a chat of
+the user's choice does the converting. Noggerl opens no link and calls no LLM.
+
+The import is linked in the footer, next to the trash.
+
+1. The user pastes a link or text (at most 10,000 characters) or leaves the field empty when a photo or file will be
+   attached in the chat. The script appends it to the prompt, it never reaches the server.
+2. "Copy prompt" puts everything into the clipboard. When the browser refuses, and without the script, the prompt can be
+   unfolded and copied by hand.
+3. The user pastes the answer of the chat into the second field.
+
+The prompt is written in the configured language and explains every field, the units of the form and the existing tags. It
+asks the LLM to invent nothing, to say so when it cannot open a link, to translate into the configured language and to
+convert foreign units. Things Noggerl cannot store get a fixed rule: "2 to 3" becomes 2 with a note, "salt to taste"
+becomes 1 pinch with a note, a missing number of servings is estimated and noted.
+
+Reading the answer:
+
+- One object or an array in the format of `recipe.json`. Text and code blocks around it do not matter.
+- Every recipe passes the same checks as the form. `createdAt`, `updatedAt` and unknown keys are ignored.
+- If any part of the answer is cut off or broken, nothing is imported. A recipe never gets lost without a word.
+- One recipe opens in the form for a new recipe, mistakes on top. There it can be corrected, get a photo and be saved.
+- Several recipes become a list to choose from. Recipes with a mistake cannot be chosen, recipes with a title that
+  already exists are not chosen from the start.
+- Nothing is stored in between: the answer travels along in the list and is checked again when saving.
 
 ## Images
 
@@ -265,6 +299,8 @@ Small and focused, `kotlin.test` plus `ktor-server-test-host`:
 - Slug creation (umlauts, collisions).
 - Suit: the same id always gives the same suit.
 - `recipe.json` round trip, including unknown keys and missing optional keys.
+- Import: text around the JSON, broken answers, numbers as text, mistakes, choice from a list. The example in the prompt
+  can be imported.
 - Trash: delete, restore, purge, and a new recipe never takes an id that is in the trash.
 - Session: a cookie older than 30 days or with a wrong signature is rejected.
 - Routes: read-only user gets `403` on every write route except favourites, editor can create, edit, delete and restore.

@@ -27,6 +27,7 @@ fun Application.noggerl(services: Services) {
         authRoutes(services)
         recipeRoutes(services)
         formRoutes(services)
+        importRoutes(services)
         trashRoutes(services)
         route("{...}") { handle { call.respondNotFound(services) } }
     }

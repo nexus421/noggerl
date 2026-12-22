@@ -43,6 +43,7 @@ the tests, builds `noggerl.jar` and attaches it with its SHA-256 sum. A tag that
 | `GET /img/{id}/{file}` | all | `cover.jpg` and `cover-thumb.jpg` |
 | `GET, POST /new` | editors | New recipe |
 | `GET /r/{id}/edit`, `POST /r/{id}` | editors | Change a recipe |
+| `GET, POST /import`, `POST /import/save` | editors | Import: prompt and answer, choice between several recipes |
 | `POST /r/{id}/delete` | editors | Move to the trash |
 | `GET /trash`, `POST /trash/{id}/restore`, `POST /trash/{id}/purge` | editors | Trash |
 | `GET /auth/login`, `GET /auth/callback`, `POST /auth/logout`, `GET /signed-out` | public | Sign-in |
@@ -52,8 +53,10 @@ the tests, builds `noggerl.jar` and attaches it with its SHA-256 sum. A tag that
 
 - Every page works without the script. Row buttons in the form are submit buttons, the server answers with the changed
   form. The script sends the same request and swaps the changed part, so it contains no logic of its own.
-- The script has at most 100 lines, pages have no inline styles or scripts (the Content Security Policy forbids them) and
+- The script has at most 120 lines, pages have no inline styles or scripts (the Content Security Policy forbids them) and
   nothing is loaded from another host. `StaticFilesTest` checks all three.
+- A change of `Recipe`, `Ingredient` or the units also belongs into the prompt (`importPrompt` in `Texts`).
+  `ImportPromptTest` checks that every field is explained and that the example can be imported.
 - A new text goes into `Texts` and both languages, otherwise it does not compile.
 - `fold()` in `noggerl.js` and `foldForSearch()` in `Search.kt` have to do the same.
 - The link of a card (`.face`) never moves, only the `.sheet` inside. A card that tilts or lifts as a whole slips away

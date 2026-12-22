@@ -23,6 +23,8 @@ enum class Icon {
     UP,
     CLOSE,
     LOGOUT,
+    IMPORT,
+    COPY,
 }
 
 /** Shows [icon] in the text colour. Always decoration, the button or link around it has the label. */

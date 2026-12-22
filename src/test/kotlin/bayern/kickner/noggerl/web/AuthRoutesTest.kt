@@ -48,8 +48,7 @@ class AuthRoutesTest {
         assertContains(answer.cookie("__Host-noggerl_login"), "Max-Age=0")
         val page = client.get("/") { header(HttpHeaders.Cookie, cookie.substringBefore(";")) }
         assertEquals(HttpStatusCode.OK, page.status)
-        assertContains(page.bodyAsText(), "Servus, Koch!")
-        assertContains(page.bodyAsText(), "title=\"Ada\"")
+        assertContains(page.bodyAsText(), "Servus, Koch Ada!")
     }
 
     @Test

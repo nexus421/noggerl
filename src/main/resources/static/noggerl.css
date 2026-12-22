@@ -1,7 +1,7 @@
 /*
  * Noggerl: recipes as cards of a Bavarian deck on green felt.
  *
- * Order: fonts and tokens, base, controls, cards, start page, recipe, form, trash, motion, wide screens.
+ * Order: fonts and tokens, base, controls, cards, start page, recipe, form, import, trash, motion, wide screens.
  * A card measures everything in cqw, so one set of rules fits every size. All motion sits in one place near the end.
  */
 
@@ -122,6 +122,7 @@ h2 { font-size: 50px; margin-bottom: 18px; }
 .brand .icon { width: 32px; height: 32px; color: var(--gold); }
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; padding: 34px 0 30px; color: #d9d3b8; font-size: 15.5px; }
+.foot span { overflow-wrap: anywhere; }
 .quiet { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .quiet:hover { color: var(--gold); }
 
@@ -353,7 +354,7 @@ button.heart { color: var(--red); }
 
 /* ---------- Form ---------- */
 
-.editor { display: grid; gap: 24px; padding-top: 14px; }
+.editor, .stack { display: grid; gap: 24px; padding-top: 14px; }
 /* Waiting for the server, see noggerl.js */
 .editor[inert] { opacity: .7; }
 .errors { padding: 18px 24px; border-radius: 18px; background: #7d1119; box-shadow: inset 0 0 0 1.5px #ff9d94; }
@@ -441,10 +442,31 @@ html:not(.js) .options { position: static; width: auto; margin-top: 8px; }
 #steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 10px 0; }
 #steps li::before { content: counter(step); font: 600 44px/1 var(--title); color: #c8202b; }
 .step .tools { justify-content: flex-end; }
-.editor .paper > .btn { width: 100%; margin-top: 16px; }
+:is(.editor .paper, .stack .paper) > .btn { width: 100%; margin-top: 16px; }
 
 .savebar { position: sticky; z-index: 30; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 10px; border-radius: 36px; background: #0c2d1ff5; box-shadow: inset 0 0 0 1px #ffffff2e, 0 24px 40px -8px #000; }
 .savebar button { flex: 1; }
+
+/* ---------- Import ---------- */
+
+.stack .felt { margin: 0; }
+.guide { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.guide ::marker { color: var(--gold); }
+/* A long answer scrolls inside its field */
+.stack textarea { max-height: 40vh; overflow-y: auto; }
+.stack details { margin-top: 16px; }
+#prompt { padding: 14px 2px; font-size: 15px; line-height: 1.45; }
+#cut { margin-top: 10px; }
+.problem { color: var(--red); font-weight: 650; }
+html:not(.js) #copy { display: none; }
+
+.picks li + li { border-top: 1px solid #8d744a55; }
+.picks label { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 16px; align-items: center; padding: 14px 0; }
+.picks strong { display: block; font-size: 28px; overflow-wrap: anywhere; }
+.picks small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--ink-soft); }
+.picks small.problem { color: var(--red); }
+.picks label:has(:disabled) { cursor: default; }
+.picks :disabled ~ .tick { visibility: hidden; }
 
 /* ---------- Trash and messages ---------- */
 
@@ -529,7 +551,7 @@ html:not(.js) .options { position: static; width: auto; margin-top: 8px; }
   .row .tools { position: static; }
   .unit { position: relative; }
   .options { top: calc(100% + 8px); width: 420px; }
-  .editor .paper > .btn { width: auto; }
+  :is(.editor .paper, .stack .paper) > .btn { width: auto; }
   .savebar { justify-content: flex-end; }
   .savebar button { flex: none; padding: 0 34px; }
 }

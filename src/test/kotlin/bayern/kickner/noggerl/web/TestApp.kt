@@ -28,8 +28,8 @@ import kotlin.io.path.deleteRecursively
 import kotlin.random.Random
 
 internal const val ORIGIN = "http://localhost:8080"
-internal val editor = User("u-editor", "Koch", listOf("family", "admin"))
-internal val reader = User("u-reader", "Gast", listOf("family"))
+internal val editor = User("u-editor", "Vroni", listOf("family", "admin"))
+internal val reader = User("u-reader", "Sepp", listOf("family"))
 
 internal val noggerlRecipe = Recipe(
     title = "Grießnoggerl",
@@ -48,7 +48,7 @@ internal class TestNoggerl(val services: Services, val client: HttpClient) {
     suspend fun post(path: String, vararg fields: Pair<String, String>, user: User? = editor, origin: String? = ORIGIN): HttpResponse = client.post(path) {
         user?.let { header(HttpHeaders.Cookie, cookieOf(it)) }
         origin?.let { header(HttpHeaders.Origin, it) }
-        setBody(FormDataContent(parametersOf(*fields.map { it.first to listOf(it.second) }.toTypedArray())))
+        setBody(FormDataContent(parametersOf(fields.groupBy({ it.first }, { it.second }))))
     }
 
     /** Sends the recipe form, [photo] as file upload. */

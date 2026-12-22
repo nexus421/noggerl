@@ -139,7 +139,7 @@ interface Texts {
     /** Button that moves a row down. */
     val moveDown: String
 
-    /** Button that stores the form. */
+    /** Button that stores the form or the chosen recipes of the import. */
     val save: String
 
     /** Link out of the form. */
@@ -160,8 +160,8 @@ interface Texts {
     /** Button that deletes a recipe for good. */
     val purge: String
 
-    /** Next to the sign-out button. Tells an editor from a reader. */
-    fun greeting(canEdit: Boolean): String
+    /** First in the footer. Tells an editor from a reader, [name] is `null` when the provider sends none. */
+    fun greeting(name: String?, canEdit: Boolean): String
 
     /** Button that ends the session. */
     val signOut: String
@@ -210,6 +210,52 @@ interface Texts {
 
     /** The photo has too many pixels. */
     val errorPhotoSize: String
+
+    /** Title of the import and link to it. */
+    val importRecipes: String
+
+    /** How the import works, one point per line of the list. */
+    val importGuide: List<String>
+
+    /** Label of the field for a link or text. */
+    val importMaterial: String
+
+    /** The field for a link or text is full. */
+    val importCut: String
+
+    /** Button that copies the prompt. */
+    val importCopy: String
+
+    /** The same button after copying. */
+    val importCopied: String
+
+    /** Unfolds the prompt. */
+    val importShowPrompt: String
+
+    /** Label of the field for the answer. */
+    val importAnswer: String
+
+    /** Button that reads the answer. */
+    val importCheck: String
+
+    /** The answer has no recipe or is broken. */
+    val importUnreadable: String
+
+    /** Title of the list with several recipes. */
+    val importConfirm: String
+
+    /** A recipe with this title exists. */
+    val importExists: String
+
+    /** No recipe in the list is chosen. */
+    val importNothingChosen: String
+
+    /**
+     * What an LLM has to know to write recipes for the import. It ends where the link or text of the recipe follows.
+     *
+     * @param tags The existing tags, offered so that no second spelling comes up.
+     */
+    fun importPrompt(tags: List<String>): String
 
     /** Units offered in the form. */
     val units: List<String>

@@ -78,9 +78,11 @@ suspend fun ApplicationCall.respondPage(services: Services, page: String, title:
             }
             main { content() }
             if (user != null) footer("foot wrap") {
-                span {
-                    attributes["title"] = user.name
-                    +texts.greeting(canEdit = editor)
+                // Without a name from the provider the id takes its place, and nobody wants to be greeted with that
+                span { +texts.greeting(user.name.takeIf { it != user.sub }, canEdit = editor) }
+                if (editor) a("/import", classes = "quiet") {
+                    icon(Icon.IMPORT)
+                    +texts.importRecipes
                 }
                 if (editor) a("/trash", classes = "quiet") {
                     icon(Icon.TRASH)

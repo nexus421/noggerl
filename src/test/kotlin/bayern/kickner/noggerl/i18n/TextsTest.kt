@@ -35,7 +35,7 @@ class TextsTest {
 
     @Test
     fun `no text is empty or breaks the writing rules`() {
-        val texts = all(german).values + all(english).values
+        val texts = all(german).values + all(english).values + german.importGuide + english.importGuide
         assertTrue(texts.size > 80)
         texts.forEach { text ->
             assertTrue(text.isNotBlank())
