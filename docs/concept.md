@@ -253,7 +253,7 @@ no hover-only controls.
 Formats of other apps and websites change and break. Noggerl therefore reads only its own format, and an LLM in a chat of
 the user's choice does the converting. Noggerl opens no link and calls no LLM.
 
-The import is linked in the footer, next to the trash.
+The import is linked at the top of every page, next to the button for a new recipe.
 
 1. The user pastes a link or text (at most 10,000 characters) or leaves the field empty when a photo or file will be
    attached in the chat. The script appends it to the prompt, it never reaches the server.

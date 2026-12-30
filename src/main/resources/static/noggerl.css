@@ -117,8 +117,8 @@ h2 { font-size: 50px; margin-bottom: 18px; }
 /* ---------- Header, footer, buttons, chips ---------- */
 
 /* Above the page: the tall letters of a headline reach further up than they look and would catch the clicks */
-.top { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-.brand { display: flex; align-items: center; gap: 10px; font-size: 36px; }
+.top { position: relative; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 36px; }
 .brand .icon { width: 32px; height: 32px; color: var(--gold); }
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; padding: 34px 0 30px; color: #d9d3b8; font-size: 15.5px; }

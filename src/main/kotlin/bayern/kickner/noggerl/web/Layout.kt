@@ -71,7 +71,14 @@ suspend fun ApplicationCall.respondPage(services: Services, page: String, title:
                     icon(Icon.LOGO)
                     span { +"Noggerl" }
                 }
+                // The title also names the buttons on a phone, where only the icons are left
+                if (editor) a("/import", classes = "btn dark") {
+                    attributes["title"] = texts.importRecipes
+                    icon(Icon.IMPORT)
+                    span { +texts.importRecipes }
+                }
                 if (editor) a("/new", classes = "btn new") {
+                    attributes["title"] = texts.newRecipe
                     icon(Icon.PLUS)
                     span { +texts.newRecipe }
                 }
@@ -80,10 +87,6 @@ suspend fun ApplicationCall.respondPage(services: Services, page: String, title:
             if (user != null) footer("foot wrap") {
                 // Without a name from the provider the id takes its place, and nobody wants to be greeted with that
                 span { +texts.greeting(user.name.takeIf { it != user.sub }, canEdit = editor) }
-                if (editor) a("/import", classes = "quiet") {
-                    icon(Icon.IMPORT)
-                    +texts.importRecipes
-                }
                 if (editor) a("/trash", classes = "quiet") {
                     icon(Icon.TRASH)
                     +texts.trash

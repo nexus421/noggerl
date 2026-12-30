@@ -21,9 +21,8 @@ class ImportRoutesTest {
     @Test
     fun `the page explains the import and brings the prompt`() = testNoggerl {
         store(noggerlRecipe)
-        assertContains(get("/").bodyAsText(), "href=\"/import\"")
+        assertContains(get("/").bodyAsText().substringBefore("</header>"), "href=\"/import\"")
         assertFalse("href=\"/import\"" in get("/", reader).bodyAsText())
-        assertFalse("href=\"/import\"" in get("/new").bodyAsText().substringBefore("<footer"))
         val page = get("/import").bodyAsText()
         listOf("Prompt kopieren", "Mealie", "maxlength=\"10000\"", "Nimm passende aus dieser Liste: Suppe.", "data-done=\"${TextsDe.importCopied}\"").forEach { assertContains(page, it) }
     }
