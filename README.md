@@ -15,11 +15,20 @@
   <img src="docs/images/recipe.jpg" width="900" alt="Recipe page: card, title, ingredients with a dial for the servings, and the steps on cards">
 </p>
 
-Noggerl stores recipes for a household and does nothing else: no meal planner, no shopping lists, no cookbooks, no AI.
-Few features, few settings, few moving parts.
+Noggerl stores recipes for a household and does nothing else: no meal planner, no shopping lists, no cookbooks, no
+built-in AI. Few features, few settings, few moving parts.
 
 The website speaks German with a Bavarian accent. That is on purpose. English is there as well, but you have to ask for
 it: `"language": "en"`.
+
+## Import from almost anywhere
+
+A link, a copied text, a photo of grandma's handwritten card or the export of another app: if an AI chat can read it,
+Noggerl can import it. Noggerl writes the prompt, you paste it into the chat of your choice and paste the answer back.
+Foreign units and languages are converted along the way.
+
+No API key, no subscription, no connection to an AI. Noggerl checks the format of every answer, and you look it over
+before you save, because an AI can make mistakes.
 
 ## Features
 
@@ -32,8 +41,6 @@ it: `"language": "en"`.
   and may edit, everybody else is an apprentice and may read
 - Installable on the phone as an app, with a switch that keeps the screen on while you cook
 - No database: one directory per recipe with a readable `recipe.json`, a backup is a copy
-- Import through the AI chat of your choice: Noggerl writes the prompt, the chat turns a link, text, photo or the export
-  of another app into JSON, Noggerl checks it
 - Works without JavaScript, one script of 120 lines adds comfort
 
 ## Scope
